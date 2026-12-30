@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Audit Worksheet — Eco Home Log</title>
+    <meta
+      name="description"
+      content="Calculate your household electricity and water savings with interactive dials, animated meters, and printable audit reports. Equal project by CMR School, Kundapally and ORO."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-seal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10h14V10" />
+              <path d="M12 19v-5" />
+              <path d="M9.5 16.5C9.5 14 12 12 12 12s2.5 2 2.5 4.5a2.5 2.5 0 01-5 0z" />
+            </svg>
+          </span>
+          <span>Eco Home Log</span>
+        </a>
+
+        <nav class="folder-nav" aria-label="Primary pages">
+          <a href="index.html" class="folder-tab">Overview</a>
+          <a href="audit.html" class="folder-tab is-active" aria-current="page">Home Audit</a>
+          <a href="lab.html" class="folder-tab">Savings Lab</a>
+          <a href="about.html" class="folder-tab">About &amp; Credits</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-sm btn-power" data-open-chat>Ask Chat</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px;">
+            <div>
+              <p class="kicker" style="margin-bottom:4px;">Worksheet 01</p>
+              <h1 class="page-title" style="margin:0;">Home Power &amp; Water Audit</h1>
+              <p class="muted" style="margin:6px 0 0 0;max-width:56ch;">
+                Adjust every slider and switch below. Both animated savings bars and tank gauges update immediately and save automatically to your browser.
+              </p>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <div class="seg-row" role="group" aria-label="Currency selector">
+                <button type="button" class="seg-btn is-active" data-currency="INR">&#8377; INR</button>
+                <button type="button" class="seg-btn" data-currency="USD">$ USD</button>
+              </div>
+              <button type="button" class="btn btn-sm no-print" id="btn-reset-audit">Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="audit-layout">
+            <!-- Left Clipboard Inputs -->
+            <div class="sheet">
+              <div class="group-tabs" role="tablist" aria-label="Audit sections">
+                <button type="button" class="group-tab is-active" data-group="home" role="tab">1. Home</button>
+                <button type="button" class="group-tab" data-group="power" role="tab">2. Power</button>
+                <button type="button" class="group-tab" data-group="water" role="tab">3. Water</button>
+              </div>
+
+              <!-- Panel 1: Home -->
+              <div class="control-group is-active" data-panel="home">
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-occupants">People Living at Home</label>
+                    <span class="field-readout" id="in-occupants-out">4 people</span>
+                  </div>
+                  <input id="in-occupants" type="range" class="dial-slider" min="1" max="10" step="1" />
+                  <p class="field-hint">Sets the baseline water and daily plug-load comparison for your family size.</p>
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-area">Home Floor Area</label>
+                    <span class="field-readout" id="in-area-out">1,450 sq ft</span>
+                  </div>
+                  <input id="in-area" type="range" class="dial-slider" min="400" max="4000" step="50" />
+                </div>
+
+                <div class="field">
+                  <label for="in-climate">Local Climate Band</label>
+                  <select id="in-climate" class="ledger-select">
+                    <option value="hot">Hot &amp; Sunny (high AC &amp; solar potential)</option>
+                    <option value="humid">Warm &amp; Humid (strong monsoon rain)</option>
+                    <option value="mild">Mild / Moderate</option>
+                    <option value="cool">Cooler Highland</option>
+                  </select>
+                </div>
+
+                <p class="notice-bar">
+                  <strong>Quick Tip:</strong> Move through the <strong>Power</strong> and <strong>Water</strong> tabs above to watch the animated tanks on the right fill up as your home becomes more efficient.
+                </p>
+              </div>
+
+              <!-- Panel 2: Power -->
+              <div class="control-group" data-panel="power">
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-kwh">Monthly Base Electricity Use</label>
+                    <span class="field-readout" id="in-kwh-out">420 kWh / mo</span>
+                  </div>
+                  <input id="in-kwh" type="range" class="dial-slider" min="80" max="1400" step="10" />
+                  <p class="field-hint">Check the "Units Consumed" line on your latest electricity bill.</p>
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-led">Share of LED Bulbs at Home</label>
+                    <span class="field-readout" id="in-led-out">60% LEDs</span>
+                  </div>
+                  <input id="in-led" type="range" class="dial-slider" min="0" max="100" step="5" />
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-ac-hrs">Daily AC Usage (Average)</label>
+                    <span class="field-readout" id="in-ac-hrs-out">5 hrs / day</span>
+                  </div>
+                  <input id="in-ac-hrs" type="range" class="dial-slider" min="0" max="16" step="1" />
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-ac-temp">Typical AC Temperature Setpoint</label>
+                    <span class="field-readout" id="in-ac-temp-out">23&deg;C</span>
+                  </div>
+                  <input id="in-ac-temp" type="range" class="dial-slider" min="18" max="28" step="1" />
+                  <p class="field-hint">25&deg;C or 26&deg;C paired with a ceiling fan cuts heavy cooling load.</p>
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-solar">Rooftop Solar Array Size</label>
+                    <span class="field-readout" id="in-solar-out">None</span>
+                  </div>
+                  <input id="in-solar" type="range" class="dial-slider" min="0" max="8" step="0.5" />
+                </div>
+
+                <div class="toggle-line">
+                  <div>
+                    <strong>BLDC Fans &amp; Standby Plug Switch-Off</strong>
+                    <p class="field-hint">Turn off TV boxes, chargers, and microwaves at the wall socket.</p>
+                  </div>
+                  <button type="button" class="switch-btn" id="sw-fan" role="switch" aria-checked="false" aria-label="Toggle BLDC fans and standby switch-off"></button>
+                </div>
+              </div>
+
+              <!-- Panel 3: Water -->
+              <div class="control-group" data-panel="water">
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-shower">Average Shower Length (per person)</label>
+                    <span class="field-readout water" id="in-shower-out">9 min</span>
+                  </div>
+                  <input id="in-shower" type="range" class="dial-slider water-slider" min="2" max="20" step="1" />
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-bucket">Bucket-Bath Days per Week</label>
+                    <span class="field-readout water" id="in-bucket-out">2 days / wk</span>
+                  </div>
+                  <input id="in-bucket" type="range" class="dial-slider water-slider" min="0" max="7" step="1" />
+                  <p class="field-hint">A single bucket bath typically uses ~55% less water than a running shower.</p>
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-cold">Cold-Water Laundry Share</label>
+                    <span class="field-readout water" id="in-cold-out">40% cold</span>
+                  </div>
+                  <input id="in-cold" type="range" class="dial-slider water-slider" min="0" max="100" step="5" />
+                </div>
+
+                <div class="field">
+                  <div class="field-row">
+                    <label for="in-rain">Rainwater Tank / Recharge Capacity</label>
+                    <span class="field-readout water" id="in-rain-out">None</span>
+                  </div>
+                  <input id="in-rain" type="range" class="dial-slider water-slider" min="0" max="10000" step="500" />
+                </div>
+
+                <div class="toggle-line">
+                  <div>
+                    <strong>Low-Flow Tap Aerators &amp; Showerheads</strong>
+                    <p class="field-hint">Reduces flow from ~9.8 L/min down to ~6.2 L/min.</p>
+                  </div>
+                  <button type="button" class="switch-btn is-water" id="sw-lowflow" role="switch" aria-checked="false" aria-label="Toggle low-flow aerators"></button>
+                </div>
+
+                <div class="toggle-line">
+                  <div>
+                    <strong>Greywater Reuse for Plants</strong>
+                    <p class="field-hint">Reuse mild vegetable/rinse water for garden beds.</p>
+                  </div>
+                  <button type="button" class="switch-btn is-water" id="sw-greywater" role="switch" aria-checked="false" aria-label="Toggle greywater reuse"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sticky Animated Meter Clipboard -->
+            <aside class="sheet sticky-board" aria-label="Live savings results">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h2 style="font-size:1.18rem;margin:0;">Live Savings Meters</h2>
+                <span class="stamp-seal stamp-seal-green" data-text="status">Steady</span>
+              </div>
+
+              <div class="meter-stack">
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">Power Savings</span>
+                    <span class="meter-value power"><span data-num="power-kwh">0 kWh</span> (<span data-num="power-pct">0%</span>)</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill power" data-bar="power-pct"></div>
+                  </div>
+                  <div class="meter-foot">
+                    <span data-text="power-ratio">...</span>
+                  </div>
+                </div>
+
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">Water Savings</span>
+                    <span class="meter-value water"><span data-num="water-l">0 L</span> (<span data-num="water-pct">0%</span>)</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill water" data-bar="water-pct"></div>
+                  </div>
+                  <div class="meter-foot">
+                    <span data-text="water-ratio">...</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Animated Vertical Tank Vessels -->
+              <div class="dual-tank-row">
+                <div class="tank-card">
+                  <span class="small muted"><strong>Power Tank</strong></span>
+                  <div class="tank-vessel" aria-hidden="true">
+                    <div class="tank-liquid power" data-tank="power"></div>
+                  </div>
+                  <span class="tank-pct" style="color:var(--power);" data-num="power-pct">0%</span>
+                </div>
+
+                <div class="tank-card">
+                  <span class="small muted"><strong>Water Tank</strong></span>
+                  <div class="tank-vessel" aria-hidden="true">
+                    <div class="tank-liquid water" data-tank="water"></div>
+                  </div>
+                  <span class="tank-pct" style="color:var(--water);" data-num="water-pct">0%</span>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:10px;margin-top:14px;">
+                <div class="kpi-box">
+                  <p class="kpi-label">Est. Monthly Bill</p>
+                  <p class="kpi-num" data-num="bill-month">&#8377;0</p>
+                </div>
+                <div class="kpi-box">
+                  <p class="kpi-label">Yearly Savings</p>
+                  <p class="kpi-num power" data-num="save-year">&#8377;0</p>
+                </div>
+              </div>
+
+              <!-- Save / Export / Print -->
+              <div class="no-print" style="margin-top:16px;border-top:1.5px dashed var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;gap:8px;">
+                  <label for="log-name" class="sr-only">Snapshot name</label>
+                  <input type="text" id="log-name" class="ledger-input" style="flex:1;min-width:0;" placeholder="Name this audit (e.g. Summer Home)" maxlength="40" />
+                  <button type="button" id="btn-save-log" class="btn btn-power btn-sm">Save Log</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" id="btn-download-txt" class="btn btn-sm" style="flex:1;">Download .txt</button>
+                  <button type="button" id="btn-print-audit" class="btn btn-sm" style="flex:1;">Print Report</button>
+                </div>
+                <p id="audit-notice" class="small muted" style="margin:2px 0 0 0;" aria-live="polite"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Browser Logbook History -->
+      <section class="section-tight no-print">
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h2 class="section-title" style="margin:0;">Saved Audit Logbook</h2>
+            <a href="lab.html" class="small" style="font-weight:700;color:var(--water);">Simulate upgrades in Savings Lab &rarr;</a>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Snapshot Name</th>
+                  <th class="num">Power Saved</th>
+                  <th class="num">Water Saved</th>
+                  <th class="num">Est. Bill</th>
+                  <th class="num">CO&#8322; Avoided</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="saved-logs-body">
+                <tr>
+                  <td colspan="6" class="muted">Loading logbook...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-credits">
+          <strong>Eco Home Log &middot; Credited equally to CMR School, Kundapally &amp; ORO</strong>
+          <span class="small muted">
+            Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a>
+          </span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="audit.html">Home Audit</a>
+          <a href="lab.html">Savings Lab</a>
+          <a href="about.html">About &amp; Credits</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

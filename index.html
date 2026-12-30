@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Home Log — Overview & Home Schematic</title>
+    <meta
+      name="description"
+      content="A handcrafted Eco Home Calculator for tracking household water and power savings. Equal project by CMR School, Kundapally and ORO. Powered by oroindia.com."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-seal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10h14V10" />
+              <path d="M12 19v-5" />
+              <path d="M9.5 16.5C9.5 14 12 12 12 12s2.5 2 2.5 4.5a2.5 2.5 0 01-5 0z" />
+            </svg>
+          </span>
+          <span>Eco Home Log</span>
+        </a>
+
+        <nav class="folder-nav" aria-label="Primary pages">
+          <a href="index.html" class="folder-tab is-active" aria-current="page">Overview</a>
+          <a href="audit.html" class="folder-tab">Home Audit</a>
+          <a href="lab.html" class="folder-tab">Savings Lab</a>
+          <a href="about.html" class="folder-tab">About &amp; Credits</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-sm btn-power" data-open-chat>Ask Chat</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Field Cover + Interactive House Cutaway -->
+      <section class="section">
+        <div class="container hero-split">
+          <div class="sheet sheet-ruled" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+                <span class="stamp-seal stamp-seal-green">Field Notebook</span>
+                <span class="small muted">Water &amp; Power Utility Calculator</span>
+              </div>
+
+              <h1 class="display-title">
+                Track every unit of power and drop of water your home saves.
+              </h1>
+
+              <p class="lead">
+                A practical, hands-on calculator built to measure everyday electricity, cooling, shower, and rainwater habits. Click any part of the home diagram to inspect quick tips, then run your full room audit.
+              </p>
+
+              <div class="btn-row">
+                <a href="audit.html" class="btn btn-power">Open Home Audit &rarr;</a>
+                <a href="lab.html" class="btn btn-water">Try Savings Lab</a>
+                <button type="button" class="btn" data-open-chat>Doubts &amp; Thoughts Chat</button>
+              </div>
+            </div>
+
+            <div class="meta-line" style="border-top:1.5px dashed var(--rule);padding-top:14px;">
+              <span>Equal Project: <strong>CMR School, Kundapally</strong> &amp; <strong>ORO</strong></span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a></span>
+            </div>
+          </div>
+
+          <!-- Interactive Handcrafted SVG House Schematic -->
+          <div class="sheet schematic-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <p class="kicker" style="margin-bottom:2px;">Interactive Diagram</p>
+                <h2 style="font-size:1.15rem;margin:0;">Tap a Home Zone to Inspect</h2>
+              </div>
+              <span class="stamp-seal">5 Zones</span>
+            </div>
+
+            <div class="schematic-stage">
+              <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="Interactive eco home diagram with solar roof, AC, rainwater barrel, water tap, and LED lighting">
+                <!-- Sky & ground -->
+                <rect x="0" y="218" width="420" height="42" fill="#d8e3da" />
+                <line x1="0" y1="218" x2="420" y2="218" stroke="#1d2822" stroke-width="2" />
+
+                <!-- Sun -->
+                <circle cx="54" cy="46" r="20" fill="#f2c45a" stroke="#1d2822" stroke-width="2" />
+                <line x1="54" y1="16" x2="54" y2="22" stroke="#1d2822" stroke-width="2" />
+                <line x1="24" y1="46" x2="30" y2="46" stroke="#1d2822" stroke-width="2" />
+                <line x1="78" y1="46" x2="84" y2="46" stroke="#1d2822" stroke-width="2" />
+                <line x1="33" y1="25" x2="38" y2="30" stroke="#1d2822" stroke-width="2" />
+                <line x1="70" y1="62" x2="75" y2="67" stroke="#1d2822" stroke-width="2" />
+
+                <!-- House body -->
+                <rect x="92" y="108" width="224" height="110" fill="#faf8f1" stroke="#1d2822" stroke-width="2.5" />
+                <!-- Interior room divider -->
+                <line x1="204" y1="108" x2="204" y2="218" stroke="#cfc9ba" stroke-width="2" stroke-dasharray="5 4" />
+                <!-- Roof -->
+                <polygon points="74,110 204,40 334,110" fill="#3a4c42" stroke="#1d2822" stroke-width="2.5" stroke-linejoin="round" />
+
+                <!-- Solar panels on roof -->
+                <g transform="translate(118, 60) rotate(-28)">
+                  <rect x="0" y="0" width="76" height="30" fill="#1e4b61" stroke="#1d2822" stroke-width="2" />
+                  <line x1="25" y1="0" x2="25" y2="30" stroke="#a7d2e0" stroke-width="1.2" />
+                  <line x1="50" y1="0" x2="50" y2="30" stroke="#a7d2e0" stroke-width="1.2" />
+                  <line x1="0" y1="15" x2="76" y2="15" stroke="#a7d2e0" stroke-width="1.2" />
+                </g>
+
+                <!-- Windows / LED room -->
+                <rect x="114" y="136" width="66" height="46" fill="#dfeee6" stroke="#1d2822" stroke-width="2" />
+                <line x1="147" y1="136" x2="147" y2="182" stroke="#1d2822" stroke-width="1.5" />
+                <line x1="114" y1="159" x2="180" y2="159" stroke="#1d2822" stroke-width="1.5" />
+                <!-- Bulb symbol -->
+                <circle cx="147" cy="123" r="6" fill="#f2c45a" stroke="#1d2822" stroke-width="1.6" />
+
+                <!-- AC unit -->
+                <rect x="226" y="128" width="64" height="24" rx="2" fill="#ece9de" stroke="#1d2822" stroke-width="2" />
+                <line x1="234" y1="140" x2="282" y2="140" stroke="#4b5750" stroke-width="1.5" />
+                <text x="258" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2822">25&deg;C</text>
+
+                <!-- Tap / bathroom pipe -->
+                <path d="M236 196 H276 M256 184 V196 M276 196 V206" stroke="#1b677d" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M276 211 C272 216 280 216 276 211 Z" fill="#2b8fae" />
+
+                <!-- Rainwater pipe + barrel -->
+                <path d="M322 108 V162 H346" stroke="#1b677d" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                <rect x="334" y="162" width="48" height="56" rx="4" fill="#2b8fae" stroke="#1d2822" stroke-width="2.2" />
+                <line x1="334" y1="180" x2="382" y2="180" stroke="#1d2822" stroke-width="1.5" />
+                <line x1="334" y1="198" x2="382" y2="198" stroke="#1d2822" stroke-width="1.5" />
+                <text x="358" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">RAIN</text>
+
+                <!-- Small plant -->
+                <path d="M52 218 V192" stroke="#1b6543" stroke-width="2.5" />
+                <ellipse cx="42" cy="192" rx="10" ry="6" transform="rotate(-25 42 192)" fill="#2a8c5e" stroke="#1d2822" stroke-width="1.5" />
+                <ellipse cx="62" cy="188" rx="10" ry="6" transform="rotate(25 62 188)" fill="#2a8c5e" stroke="#1d2822" stroke-width="1.5" />
+
+                <!-- Clickable Hotspots -->
+                <g class="hotspot" data-part="solar" tabindex="0" role="button" aria-label="Inspect rooftop solar array">
+                  <circle class="hs-ring" cx="164" cy="56" r="14" fill="rgba(250,248,241,0.85)" stroke="#1d2822" stroke-width="2" />
+                  <circle class="hs-dot" cx="164" cy="56" r="5" fill="#1b6543" />
+                </g>
+
+                <g class="hotspot" data-part="led" tabindex="0" role="button" aria-label="Inspect LED lighting">
+                  <circle class="hs-ring" cx="147" cy="123" r="13" fill="rgba(250,248,241,0.75)" stroke="#1d2822" stroke-width="2" />
+                  <circle class="hs-dot" cx="147" cy="123" r="4.5" fill="#1b6543" />
+                </g>
+
+                <g class="hotspot" data-part="ac" tabindex="0" role="button" aria-label="Inspect AC and fan zone">
+                  <circle class="hs-ring" cx="258" cy="140" r="13" fill="rgba(250,248,241,0.75)" stroke="#1d2822" stroke-width="2" />
+                  <circle class="hs-dot" cx="258" cy="140" r="4.5" fill="#1b6543" />
+                </g>
+
+                <g class="hotspot" data-part="tap" tabindex="0" role="button" aria-label="Inspect low-flow water tap">
+                  <circle class="hs-ring" cx="268" cy="196" r="13" fill="rgba(250,248,241,0.85)" stroke="#1d2822" stroke-width="2" />
+                  <circle class="hs-dot" cx="268" cy="196" r="4.5" fill="#1b677d" />
+                </g>
+
+                <g class="hotspot" data-part="rain" tabindex="0" role="button" aria-label="Inspect rainwater harvesting barrel">
+                  <circle class="hs-ring" cx="358" cy="162" r="14" fill="rgba(250,248,241,0.9)" stroke="#1d2822" stroke-width="2" />
+                  <circle class="hs-dot" cx="358" cy="162" r="5" fill="#1b677d" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="schematic-note" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <strong id="hs-title">Rooftop Solar Array</strong>
+                <span id="hs-stat" class="small" style="font-weight:700;color:var(--power);">~120 kWh / mo per 1 kW</span>
+              </div>
+              <p id="hs-tip" class="small muted" style="margin:4px 0 0 0;">
+                South-facing panels on a clear roof reduce daytime grid draw and directly shrink your monthly bill.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Animated Water & Power Savings Meter Board -->
+      <section class="section-tight">
+        <div class="container">
+          <div class="sheet">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px;">
+              <div>
+                <p class="kicker" style="margin-bottom:4px;">Live Meter Board</p>
+                <h2 class="section-title" style="margin:0;">Your Current Water &amp; Power Savings</h2>
+              </div>
+              <a href="audit.html" class="btn btn-sm">Edit Inputs in Audit &rarr;</a>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-block">
+                <div class="meter-head">
+                  <span class="meter-label">Power Saved Each Month</span>
+                  <span class="meter-value power">
+                    <span data-num="power-kwh">0 kWh</span> &middot; <span data-num="power-pct">0%</span>
+                  </span>
+                </div>
+                <div class="meter-track meter-track-tall">
+                  <div class="meter-fill power" data-bar="power-pct"></div>
+                </div>
+                <div class="meter-foot">
+                  <span data-text="power-ratio">Calculating...</span>
+                  <span data-text="solar-note">No rooftop solar</span>
+                </div>
+              </div>
+
+              <div class="meter-block">
+                <div class="meter-head">
+                  <span class="meter-label">Water Saved Each Month</span>
+                  <span class="meter-value water">
+                    <span data-num="water-l">0 L</span> &middot; <span data-num="water-pct">0%</span>
+                  </span>
+                </div>
+                <div class="meter-track meter-track-tall">
+                  <div class="meter-fill water" data-bar="water-pct"></div>
+                </div>
+                <div class="meter-foot">
+                  <span data-text="water-ratio">Calculating...</span>
+                  <span data-text="rain-note">No rainwater tank</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-top:16px;">
+              <div class="kpi-box">
+                <p class="kpi-label">Est. Monthly Bill</p>
+                <p class="kpi-num" data-num="bill-month">&#8377;0</p>
+                <p class="kpi-sub">Power + municipal water</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">Annual Bill Savings</p>
+                <p class="kpi-num power" data-num="save-year">&#8377;0</p>
+                <p class="kpi-sub">vs unoptimized home</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">CO&#8322; Avoided Yearly</p>
+                <p class="kpi-num" data-num="co2-saved">0 kg</p>
+                <p class="kpi-sub" data-text="trees">0 mature trees / yr</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">Current Pace</p>
+                <p class="kpi-num water" data-text="status">Steady</p>
+                <p class="kpi-sub">Updates across all pages</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 5 Small Daily Habits Tally -->
+      <section class="section-tight">
+        <div class="container">
+          <div class="sheet-flat">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;">
+              <div>
+                <p class="kicker kicker-solar" style="margin-bottom:2px;">Small Daily Actions</p>
+                <h2 class="section-title" style="margin:0;">Tick Habits to Watch the Bars Rise</h2>
+              </div>
+              <strong id="habit-tally" class="small tabular">0 of 5 active</strong>
+            </div>
+
+            <div class="habit-list">
+              <label class="habit-item">
+                <input type="checkbox" data-habit="unplug" />
+                <span><strong>Unplug standby plugs</strong><br><span class="small muted">~14 kWh/mo saved</span></span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" data-habit="ac25" />
+                <span><strong>Keep AC at 25&deg;C</strong><br><span class="small muted">~24 kWh/mo saved</span></span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" data-habit="shortShower" />
+                <span><strong>5-minute shower timer</strong><br><span class="small muted">~840 L/mo per person</span></span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" data-habit="coldWash" />
+                <span><strong>Cold-water laundry</strong><br><span class="small muted">Saves water &amp; heater draw</span></span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" data-habit="daylight" />
+                <span><strong>Use daylight first</strong><br><span class="small muted">~16 kWh/mo lighting saved</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equal Credit Collaboration Band -->
+      <section class="section-tight">
+        <div class="container">
+          <div class="credit-pair">
+            <div class="credit-card">
+              <span class="credit-badge school" aria-hidden="true">CMR</span>
+              <h3 style="margin:4px 0 0 0;">CMR School, Kundapally</h3>
+              <p class="small muted" style="margin:0;">
+                Equal co-creator contributing student-ready eco awareness goals, practical home habits, and community sustainability spirit.
+              </p>
+            </div>
+            <div class="credit-card">
+              <span class="credit-badge oro" aria-hidden="true">ORO</span>
+              <h3 style="margin:4px 0 0 0;">ORO</h3>
+              <p class="small muted" style="margin:0;">
+                Equal co-creator supporting utility calculator design, interactive tools, and web delivery. Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-credits">
+          <strong>Eco Home Log &middot; Credited equally to CMR School, Kundapally &amp; ORO</strong>
+          <span class="small muted">
+            Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a>
+          </span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="audit.html">Home Audit</a>
+          <a href="lab.html">Savings Lab</a>
+          <a href="about.html">About &amp; Credits</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

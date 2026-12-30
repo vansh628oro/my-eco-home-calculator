@@ -1,0 +1,6 @@
+{
+  "name": "Hearthline — Eco Home Calculator",
+  "description": "Measure your home's annual carbon footprint, model energy bills, and plan high-impact eco upgrades with transparent emission factors and 10-year payback projections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About, Credits &amp; Doubt Desk — Eco Home Log</title>
+    <meta
+      name="description"
+      content="Project credited equally to CMR School, Kundapally and ORO. Powered by oroindia.com. Review calculation formulas and chat about your eco-home doubts and thoughts."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-seal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10h14V10" />
+              <path d="M12 19v-5" />
+              <path d="M9.5 16.5C9.5 14 12 12 12 12s2.5 2 2.5 4.5a2.5 2.5 0 01-5 0z" />
+            </svg>
+          </span>
+          <span>Eco Home Log</span>
+        </a>
+
+        <nav class="folder-nav" aria-label="Primary pages">
+          <a href="index.html" class="folder-tab">Overview</a>
+          <a href="audit.html" class="folder-tab">Home Audit</a>
+          <a href="lab.html" class="folder-tab">Savings Lab</a>
+          <a href="about.html" class="folder-tab is-active" aria-current="page">About &amp; Credits</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-sm btn-power" data-open-chat>Ask Chat</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="kicker kicker-solar" style="margin-bottom:4px;">Credits &amp; Field Guide</p>
+          <h1 class="page-title">About the Eco Home Log</h1>
+          <p class="lead">
+            Built as a simple, honest, pure-web utility so students, teachers, and families can see how daily power and water choices add up over a month and a decade.
+          </p>
+
+          <!-- Equal Project Credits -->
+          <div class="credit-pair" style="margin-bottom:24px;">
+            <div class="credit-card" style="box-shadow:var(--shadow);">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="credit-badge school" aria-hidden="true">CMR</span>
+                <div>
+                  <span class="small muted">Equal Co-Creator</span>
+                  <h2 style="font-size:1.25rem;margin:0;">CMR School, Kundapally</h2>
+                </div>
+              </div>
+              <p class="small muted" style="margin:6px 0 0 0;">
+                Recognized equally for inspiring practical environmental learning, household conservation habits, and student-led awareness around water and energy stewardship.
+              </p>
+            </div>
+
+            <div class="credit-card" style="box-shadow:var(--shadow);">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="credit-badge oro" aria-hidden="true">ORO</span>
+                <div>
+                  <span class="small muted">Equal Co-Creator</span>
+                  <h2 style="font-size:1.25rem;margin:0;">ORO</h2>
+                </div>
+              </div>
+              <p class="small muted" style="margin:6px 0 0 0;">
+                Recognized equally for shaping the interactive calculator experience, utility visual craft, and publishing support.
+              </p>
+            </div>
+          </div>
+
+          <!-- Powered By Banner -->
+          <div class="sheet-flat" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;border:2px solid var(--ink);background:var(--solar-pale);">
+            <div>
+              <strong>Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a></strong>
+              <p class="small muted" style="margin:2px 0 0 0;">Pure static multi-page site: index.html, audit.html, lab.html, about.html, style.css, script.js.</p>
+            </div>
+            <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="btn btn-solar btn-sm">Visit oroindia.com &rarr;</a>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <!-- Calculation Reference Table -->
+            <div>
+              <h2 class="section-title" style="margin-bottom:12px;">Calculation Basis</h2>
+              <div class="table-wrap">
+                <table class="ledger-table" style="min-width:0;">
+                  <thead>
+                    <tr>
+                      <th>Factor</th>
+                      <th class="num">Value Used</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Grid Carbon Intensity (CO&#8322;e)</td>
+                      <td class="num">0.71 kg / kWh</td>
+                    </tr>
+                    <tr>
+                      <td>Electricity Reference Rate (INR)</td>
+                      <td class="num">&#8377;7.50 / kWh</td>
+                    </tr>
+                    <tr>
+                      <td>Water Pumping Energy Link</td>
+                      <td class="num">0.60 kWh / 1,000 L</td>
+                    </tr>
+                    <tr>
+                      <td>Standard vs Low-Flow Shower</td>
+                      <td class="num">9.8 vs 6.2 L/min</td>
+                    </tr>
+                    <tr>
+                      <td>Rooftop Solar Yield Avg</td>
+                      <td class="num">120 kWh / kW / mo</td>
+                    </tr>
+                    <tr>
+                      <td>AC Setpoint Saving Rule</td>
+                      <td class="num">~6% per +1&deg;C</td>
+                    </tr>
+                    <tr>
+                      <td>Mature Tree CO&#8322; Absorption</td>
+                      <td class="num">21.8 kg / yr</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top:10px;">
+                Note: Estimates are designed for home planning and classroom learning, not official utility billing or certified engineering audits.
+              </p>
+            </div>
+
+            <!-- Inline Eco Doubt & Thought Chat Desk -->
+            <div>
+              <h2 class="section-title" style="margin-bottom:12px;">Open Doubts &amp; Thoughts Desk</h2>
+              <div class="chat-inline-box" aria-label="Inline Eco Home Chat">
+                <div class="chat-drawer-head">
+                  <div>
+                    <strong style="display:block;font-size:0.95rem;">Eco Helper Notebook Chat</strong>
+                    <span style="font-size:0.75rem;opacity:0.85;">Synced with the floating chat across all pages</span>
+                  </div>
+                </div>
+                <div class="chat-messages" id="inline-chat-msgs"></div>
+                <div class="chat-prompts" id="inline-chat-prompts"></div>
+                <form class="chat-form" id="inline-chat-form">
+                  <label for="inline-chat-input" class="sr-only">Write your doubt or thought</label>
+                  <input type="text" id="inline-chat-input" placeholder="Write a doubt, question, or eco thought..." maxlength="260" autocomplete="off" />
+                  <button type="submit" class="btn btn-power btn-sm">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-credits">
+          <strong>Eco Home Log &middot; Credited equally to CMR School, Kundapally &amp; ORO</strong>
+          <span class="small muted">
+            Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a>
+          </span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="audit.html">Home Audit</a>
+          <a href="lab.html">Savings Lab</a>
+          <a href="about.html">About &amp; Credits</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

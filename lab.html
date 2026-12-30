@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savings Lab — Eco Home Log</title>
+    <meta
+      name="description"
+      content="Compare before and after water and power savings across eco-home upgrades with animated comparison bars and 10-year projections. Equal project by CMR School, Kundapally and ORO."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-seal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10h14V10" />
+              <path d="M12 19v-5" />
+              <path d="M9.5 16.5C9.5 14 12 12 12 12s2.5 2 2.5 4.5a2.5 2.5 0 01-5 0z" />
+            </svg>
+          </span>
+          <span>Eco Home Log</span>
+        </a>
+
+        <nav class="folder-nav" aria-label="Primary pages">
+          <a href="index.html" class="folder-tab">Overview</a>
+          <a href="audit.html" class="folder-tab">Home Audit</a>
+          <a href="lab.html" class="folder-tab is-active" aria-current="page">Savings Lab</a>
+          <a href="about.html" class="folder-tab">About &amp; Credits</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-sm btn-power" data-open-chat>Ask Chat</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px;">
+            <div>
+              <p class="kicker kicker-water" style="margin-bottom:4px;">Workshop 02</p>
+              <h1 class="page-title" style="margin:0;">Before &amp; After Savings Lab</h1>
+              <p class="muted" style="margin:6px 0 0 0;max-width:58ch;">
+                Toggle home upgrades or load a scenario preset to watch animated comparison bars shift between your current baseline and upgraded target.
+              </p>
+            </div>
+            <button type="button" id="btn-apply-lab" class="btn btn-power">Apply Upgrades to Audit</button>
+          </div>
+
+          <!-- Scenario Presets -->
+          <div class="sheet-flat" style="margin-bottom:22px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div class="preset-strip">
+                <span class="small muted" style="align-self:center;margin-right:4px;"><strong>Presets:</strong></span>
+                <button type="button" class="btn btn-sm" data-preset="typical">Typical Family</button>
+                <button type="button" class="btn btn-sm" data-preset="summer">Peak Summer</button>
+                <button type="button" class="btn btn-sm" data-preset="monsoon">Monsoon Rain Saver</button>
+                <button type="button" class="btn btn-sm" data-preset="netzero">Target Green Home</button>
+              </div>
+              <span id="lab-preset-note" class="small muted" aria-live="polite">Click any upgrade card below to recalculate.</span>
+            </div>
+          </div>
+
+          <!-- Animated Before vs After Comparison Board -->
+          <div class="sheet" style="margin-bottom:24px;">
+            <div class="grid-2">
+              <div class="meter-stack">
+                <h2 style="font-size:1.1rem;margin:0;">Monthly Electricity Demand</h2>
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">Current Home (Before)</span>
+                    <span class="meter-value" id="lab-p-before">0 kWh/mo</span>
+                  </div>
+                  <div class="meter-track meter-track-tall">
+                    <div class="meter-fill baseline" id="lab-bar-p-before"></div>
+                  </div>
+                </div>
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">With Selected Upgrades (After)</span>
+                    <span class="meter-value power" id="lab-p-after">0 kWh/mo</span>
+                  </div>
+                  <div class="meter-track meter-track-tall">
+                    <div class="meter-fill power" id="lab-bar-p-after"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meter-stack">
+                <h2 style="font-size:1.1rem;margin:0;">Monthly Water Demand</h2>
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">Current Home (Before)</span>
+                    <span class="meter-value" id="lab-w-before">0 L/mo</span>
+                  </div>
+                  <div class="meter-track meter-track-tall">
+                    <div class="meter-fill baseline" id="lab-bar-w-before"></div>
+                  </div>
+                </div>
+                <div class="meter-block">
+                  <div class="meter-head">
+                    <span class="meter-label">With Selected Upgrades (After)</span>
+                    <span class="meter-value water" id="lab-w-after">0 L/mo</span>
+                  </div>
+                  <div class="meter-track meter-track-tall">
+                    <div class="meter-fill water" id="lab-bar-w-after"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-top:18px;">
+              <div class="kpi-box">
+                <p class="kpi-label">Extra Power Saved</p>
+                <p class="kpi-num power" id="lab-gain-kwh">+0 kWh/mo</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">Extra Water Saved</p>
+                <p class="kpi-num water" id="lab-gain-l">+0 L/mo</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">Est. Upgrade Cost</p>
+                <p class="kpi-num" id="lab-cost">&#8377;0</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-label">Simple Payback</p>
+                <p class="kpi-num" id="lab-payback">&mdash;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upgrade Toggle Cards (populated by script.js) -->
+          <h2 class="section-title" style="margin-bottom:14px;">Toggle Eco Upgrades</h2>
+          <div class="upgrade-grid" id="upgrade-grid"></div>
+
+          <!-- 10-Year Cumulative Savings Ledger -->
+          <div style="margin-top:28px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;">
+              <h2 class="section-title" style="margin:0;">Multi-Year Upgrade Projection</h2>
+              <button type="button" class="btn btn-sm" data-open-chat>Discuss these numbers in chat</button>
+            </div>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Horizon</th>
+                    <th class="num">Power Saved</th>
+                    <th class="num">Water Saved</th>
+                    <th class="num">CO&#8322; Avoided</th>
+                    <th class="num">Est. Cumulative Bill Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-proj-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="notice-bar" style="margin-top:20px;">
+            <strong>Water&ndash;Power Connection:</strong> Every 1,000 litres of municipal or borewell water saved also prevents roughly <strong>0.6 kWh</strong> of electric pumping energy — so fixing leaky taps and adding aerators improves both bars together.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-credits">
+          <strong>Eco Home Log &middot; Credited equally to CMR School, Kundapally &amp; ORO</strong>
+          <span class="small muted">
+            Powered by <a href="https://oroindia.com" target="_blank" rel="noopener noreferrer" class="powered-link">oroindia.com</a>
+          </span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="audit.html">Home Audit</a>
+          <a href="lab.html">Savings Lab</a>
+          <a href="about.html">About &amp; Credits</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
